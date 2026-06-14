@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Reverb — Screen Gallery (capture harness)</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9; font-family: 'Geist', system-ui, sans-serif; }
+    #root { zoom: 0.6; }
+    .gallery { display: flex; flex-wrap: wrap; gap: 28px 24px; padding: 28px; align-items: flex-start; }
+    .cell { display: flex; flex-direction: column; gap: 8px; }
+    .cell .label { font-size: 14px; font-weight: 600; color: rgba(40,30,20,0.85); letter-spacing: -0.2px; }
+    .cell .sub { font-size: 12px; color: rgba(60,50,40,0.6); margin-top: -6px; }
+    .phone-bezel {
+      width: 402px; height: 874px;
+      border-radius: 48px; overflow: hidden;
+      position: relative; background: #000;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,0.04), 0 0 0 7px #15110E, 0 0 0 8px rgba(0,0,0,0.25), 0 20px 50px rgba(0,0,0,0.20);
+    }
+    .phone-bezel .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 36px; border-radius: 24px; background: #000; z-index: 50; }
+    .section-head { width: 100%; margin: 24px 0 -4px; }
+    .section-head h2 { font-size: 24px; font-weight: 600; color: rgba(40,30,20,0.88); margin: 0; letter-spacing: -0.4px; }
+    .section-head p { font-size: 14px; color: rgba(60,50,40,0.6); margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="shared.jsx"></script>
+  <script type="text/babel" src="illustrations.jsx"></script>
+  <script type="text/babel" src="screens-auth.jsx"></script>
+  <script type="text/babel" src="screens-getstarted.jsx"></script>
+  <script type="text/babel" src="screens-today.jsx"></script>
+  <script type="text/babel" src="screens-now-playing.jsx"></script>
+  <script type="text/babel" src="screens-library.jsx"></script>
+  <script type="text/babel" src="screens-brief.jsx"></script>
+  <script type="text/babel" src="screens-interests.jsx"></script>
+  <script type="text/babel" src="screens-you.jsx"></script>
+  <script type="text/babel" src="screens-feed.jsx"></script>
+
+  <script type="text/babel">
+    function Phone({ children }) {
+      return (<div className="phone-bezel"><div className="island"/>{children}</div>);
+    }
+    function Cell({ id, label, sub, Comp }) {
+      return (
+        <div className="cell" data-screen={id}>
+          <div className="label">{label}</div>
+          {sub && <div className="sub">{sub}</div>}
+          <Phone>{Comp ? <Comp/> : <div style={{color:'#c00',padding:20}}>MISSING: {id}</div>}</Phone>
+        </div>
+      );
+    }
+    const SECTIONS = [
+      { title: 'Auth — get in', sub: 'Welcome → email → six-digit code. No password.', screens: [
+        ['auth-welcome','00a · Welcome','ScreenAuthWelcome'],
+        ['auth-email','00b · Email','ScreenAuthEmail'],
+        ['auth-verify','00c · Verify code','ScreenAuthVerify'],
+      ]},
+      { title: 'Getting started', sub: 'Teach the concept → voice & length → schedule → first brief.', screens: [
+        ['gs-concept','00d · Concept','ScreenGsConcept'],
+        ['gs-how','00e · How it works','ScreenGsHowItWorks'],
+        ['gs-voice','00f · Voice & length','ScreenGsVoice'],
+        ['gs-schedule','00g · Schedule','ScreenGsSchedule'],
+        ['gs-generating','00h · Generating first brief','ScreenGsGenerating'],
+      ]},
+      { title: 'Reverb — entry', sub: 'First open. The hero is the morning brief.', screens: [
+        ['onboarding','01 · Onboarding','ScreenOnboarding'],
+        ['today','02 · Today (home)','ScreenToday'],
+      ]},
+      { title: 'The player — the soul of Reverb', sub: 'Premium, segment-aware, citations as first-class chips.', screens: [
+        ['np','03 · Now Playing','ScreenNowPlaying'],
+        ['cite','04 · Citation sheet','ScreenCitationSheet'],
+      ]},
+      { title: 'Feed — silent triage', sub: 'Read-only. Tap a topic → add interest. Multi-select → custom brief.', screens: [
+        ['fd-default','05 · Feed (default)','ScreenFeedNews'],
+        ['fd-add','06 · Feed + Add sheet','ScreenFeedAddSheet'],
+        ['fd-pick','07 · Feed + Multi-select → Brief','ScreenFeedMultiSelect'],
+      ]},
+      { title: 'Briefs — your archive', sub: 'Daily (auto, morning) vs Custom (you built).', screens: [
+        ['br-daily','08 · Briefs · Daily','ScreenBriefsDaily'],
+        ['br-custom','09 · Briefs · Custom','ScreenBriefsCustom'],
+        ['br-detail','10 · Brief detail','ScreenBriefDetail'],
+      ]},
+      { title: 'Interests — what Reverb covers for you', sub: 'Add → seed → dossier. Light control, never raw scores.', screens: [
+        ['in-list','11 · Interests','ScreenInterests'],
+        ['in-new','12 · Interest creation w/ seeding','ScreenInterestNew'],
+        ['in-detail','13 · Interest detail w/ dossier','ScreenInterestDetail'],
+      ]},
+      { title: 'You', sub: 'Voice, schedule, theme.', screens: [
+        ['yu','14 · You','ScreenYou'],
+      ]},
+    ];
+    function App() {
+      return (
+        <div>
+          {SECTIONS.map((sec) => (
+            <React.Fragment key={sec.title}>
+              <div className="section-head"><h2>{sec.title}</h2><p>{sec.sub}</p></div>
+              <div className="gallery">
+                {sec.screens.map(([id,label,name]) => (
+                  <Cell key={id} id={id} label={label} Comp={window[name]} />
+                ))}
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

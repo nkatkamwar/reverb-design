@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Reverb — Design</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icon-192.png"/>
+  <meta name="theme-color" content="#3D8FE0"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Reverb"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9; font-family: 'Geist', system-ui, sans-serif; }
+    /* Phone bezel */
+    .phone-bezel {
+      width: 402px; height: 874px;
+      border-radius: 48px; overflow: hidden;
+      position: relative;
+      background: #000;
+      box-shadow:
+        0 0 0 1.5px rgba(255,255,255,0.04),
+        0 0 0 7px #15110E,
+        0 0 0 8px rgba(0,0,0,0.25),
+        0 30px 80px rgba(0,0,0,0.25);
+    }
+    .phone-bezel .island {
+      position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+      width: 126px; height: 36px; border-radius: 24px; background: #000; z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="shared.jsx"></script>
+  <script type="text/babel" src="illustrations.jsx"></script>
+  <script type="text/babel" src="screens-getstarted.jsx"></script>
+  <script type="text/babel" src="screens-auth.jsx"></script>
+  <script type="text/babel" src="screens-today.jsx"></script>
+  <script type="text/babel" src="screens-now-playing.jsx"></script>
+  <script type="text/babel" src="screens-library.jsx"></script>
+  <script type="text/babel" src="screens-brief.jsx"></script>
+  <script type="text/babel" src="screens-interests.jsx"></script>
+  <script type="text/babel" src="screens-you.jsx"></script>
+  <script type="text/babel" src="screens-feed.jsx"></script>
+
+  <script type="text/babel">
+    function Phone({ children }) {
+      return (
+        <div className="phone-bezel">
+          <div className="island"/>
+          {children}
+        </div>
+      );
+    }
+
+    const W = 402, H = 874;
+
+    function App() {
+      return (
+        <DesignCanvas>
+          <DCSection
+            id="getstarted"
+            title="Getting Started — onboarding flow"
+            subtitle="Concept → How it works → Voice & length → Schedule → Generating. Shown after sign-up."
+          >
+            <DCArtboard id="gs-concept" label="00d · Concept — Meet Reverb" width={W} height={H}>
+              <Phone><ScreenGsConcept/></Phone>
+            </DCArtboard>
+            <DCArtboard id="gs-how" label="00e · How it works" width={W} height={H}>
+              <Phone><ScreenGsHowItWorks/></Phone>
+            </DCArtboard>
+            <DCArtboard id="gs-voice" label="00f · Voice & length" width={W} height={H}>
+              <Phone><ScreenGsVoice/></Phone>
+            </DCArtboard>
+            <DCArtboard id="gs-schedule" label="00g · Schedule" width={W} height={H}>
+              <Phone><ScreenGsSchedule/></Phone>
+            </DCArtboard>
+            <DCArtboard id="gs-generating" label="00h · Generating your first brief" width={W} height={H}>
+              <Phone><ScreenGsGenerating/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="auth"
+            title="Auth — get in"
+            subtitle="Welcome → email → six-digit code. No password."
+          >
+            <DCArtboard id="auth-welcome" label="00a · Welcome" width={W} height={H}>
+              <Phone><ScreenAuthWelcome/></Phone>
+            </DCArtboard>
+            <DCArtboard id="auth-email" label="00b · Email" width={W} height={H}>
+              <Phone><ScreenAuthEmail/></Phone>
+            </DCArtboard>
+            <DCArtboard id="auth-verify" label="00c · Verify code" width={W} height={H}>
+              <Phone><ScreenAuthVerify/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="entry"
+            title="Reverb — entry"
+            subtitle="First open. The hero is the morning brief."
+          >
+            <DCArtboard id="onboarding" label="01 · Onboarding" width={W} height={H}>
+              <Phone><ScreenOnboarding/></Phone>
+            </DCArtboard>
+            <DCArtboard id="today" label="02 · Today (home)" width={W} height={H}>
+              <Phone><ScreenToday/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="player"
+            title="The player — the soul of Reverb"
+            subtitle="Premium, segment-aware, citations as first-class chips."
+          >
+            <DCArtboard id="np" label="03 · Now Playing" width={W} height={H}>
+              <Phone><ScreenNowPlaying/></Phone>
+            </DCArtboard>
+            <DCArtboard id="cite" label="04 · Citation sheet" width={W} height={H}>
+              <Phone><ScreenCitationSheet/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="feed"
+            title="Feed — silent triage"
+            subtitle="Read-only surface. Tap a topic → add it as an interest. Multi-select → build a custom brief."
+          >
+            <DCArtboard id="fd-default" label="05 · Feed (default)" width={W} height={H}>
+              <Phone><ScreenFeedNews/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fd-add" label="06 · Feed + Add sheet" width={W} height={H}>
+              <Phone><ScreenFeedAddSheet/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fd-pick" label="07 · Feed + Multi-select → Brief" width={W} height={H}>
+              <Phone><ScreenFeedMultiSelect/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="briefs"
+            title="Briefs — your archive"
+            subtitle="Daily (auto, morning) vs Custom (you built — from Feed or pasted URLs)."
+          >
+            <DCArtboard id="br-daily"  label="08 · Briefs · Daily"  width={W} height={H}>
+              <Phone><ScreenBriefsDaily/></Phone>
+            </DCArtboard>
+            <DCArtboard id="br-custom" label="09 · Briefs · Custom" width={W} height={H}>
+              <Phone><ScreenBriefsCustom/></Phone>
+            </DCArtboard>
+            <DCArtboard id="br-detail" label="10 · Brief detail" width={W} height={H}>
+              <Phone><ScreenBriefDetail/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="interests"
+            title="Interests — what Reverb covers for you"
+            subtitle="Add → seed → dossier. Light control, never raw scores."
+          >
+            <DCArtboard id="in-list"   label="11 · Interests" width={W} height={H}>
+              <Phone><ScreenInterests/></Phone>
+            </DCArtboard>
+            <DCArtboard id="in-new"    label="12 · Interest creation w/ seeding" width={W} height={H}>
+              <Phone><ScreenInterestNew/></Phone>
+            </DCArtboard>
+            <DCArtboard id="in-detail" label="13 · Interest detail w/ dossier" width={W} height={H}>
+              <Phone><ScreenInterestDetail/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="you"
+            title="You"
+            subtitle="Voice, schedule, theme."
+          >
+            <DCArtboard id="yu" label="14 · You" width={W} height={H}>
+              <Phone><ScreenYou/></Phone>
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

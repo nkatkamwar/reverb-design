@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; font-family: 'Geist', system-ui, sans-serif; }
+    .phone-bezel { width: 402px; height: 874px; overflow: hidden; position: relative; background: #000; }
+    .phone-bezel .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 36px; border-radius: 24px; background: #000; z-index: 50; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script type="text/babel" src="shared.jsx"></script>
+  <script type="text/babel" src="illustrations.jsx"></script>
+  <script type="text/babel" src="screens-auth.jsx"></script>
+  <script type="text/babel" src="screens-getstarted.jsx"></script>
+  <script type="text/babel" src="screens-today.jsx"></script>
+  <script type="text/babel" src="screens-now-playing.jsx"></script>
+  <script type="text/babel" src="screens-library.jsx"></script>
+  <script type="text/babel" src="screens-brief.jsx"></script>
+  <script type="text/babel" src="screens-interests.jsx"></script>
+  <script type="text/babel" src="screens-you.jsx"></script>
+  <script type="text/babel" src="screens-feed.jsx"></script>
+  <script type="text/babel">
+    function Phone({ children }) { return (<div className="phone-bezel"><div className="island"/>{children}</div>); }
+    const id = new URLSearchParams(location.search).get('id');
+    const Comp = window[id];
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      Comp ? <Phone><Comp/></Phone> : <div style={{color:'#fff',padding:20}}>MISSING: {id}</div>
+    );
+  </script>
+</body>
+</html>
